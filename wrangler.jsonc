@@ -1,0 +1,27 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "nametagsdb",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-03",
+    "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "namtagdb",
+          "database_id": "e807a3aa-a03a-41a9-81e2-ac9b4ba66aeb"
+        }
+    ],
+    "secrets_store_secrets": [
+        {
+            "store_id": "c25defa7e384433c9c33a2e4ce493e71",
+            "binding": "SECRET",
+            "secret_name": "nametag_secret"
+        }
+    ],
+	"observability": {
+		"enabled": true
+	}
+}
